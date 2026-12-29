@@ -33,16 +33,24 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 .bar button{background:var(--panel);color:var(--ink);border:1px solid #555;border-radius:8px;padding:10px 16px;font:500 15px Inter,sans-serif;min-height:44px;cursor:pointer}
 .bar button:focus-visible,.arbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .scale{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.hs{background:rgba(30,30,30,.88);color:#fff;border:1px solid #1f9e6e;border-radius:6px;padding:4px 8px;font:500 12px Inter,sans-serif;white-space:nowrap;transform:translateY(-120%);pointer-events:none}
+.hs-mode{border-color:#fabb39}
+.nolabels .hs{display:none}
 .ramp{height:10px;width:160px;border-radius:5px;background:linear-gradient(90deg,#30123b,#4686fb,#1ae4b6,#a2fc3c,#fabb39,#e4460a,#7a0403)}
 </style>
 <section class="stage">
 <model-viewer id="mv" src="pr1_modo2.glb" alt="Modelo 3D del resonador PR1: placa con 42 agujeros y cuatro vigas que oscila en el plano" camera-controls touch-action="pan-y" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
 <button slot="ar-button" class="arbtn">Verlo en mi espacio (AR)</button>
+<div class="hs" slot="hotspot-placa" data-position="-0.0393m 0.0025m -0.0098m" data-normal="0m 1m 0m">Placa MET4 · 41 × 10 × 0,85 µm · 42 agujeros de liberación</div>
+<div class="hs" slot="hotspot-viga" data-position="0.1254m 0.0025m -0.0226m" data-normal="0m 1m 0m">Viga recta · 10 × 0,8 µm</div>
+<div class="hs" slot="hotspot-anclaje" data-position="0.15m 0m 0.0226m" data-normal="1m 0m 0m">Anclaje fijo (×4)</div>
+<div class="hs hs-mode" slot="hotspot-modo" data-position="0.0393m 0.0025m -0.0246m" data-normal="0m 1m 0m">↕ Modo 2 · 2,256 MHz · vibra en el plano (y)</div>
 </model-viewer>
 <div class="bar">
 <button id="play" type="button">Pausar</button>
 <button id="top" type="button">Vista desde arriba</button>
 <button id="iso" type="button">Vista isométrica</button>
+<button id="lab" type="button" aria-pressed="true">Ocultar etiquetas</button>
 </div>
 <div class="scale"><span>Desplazamiento</span><span class="ramp" aria-hidden="true"></span><span>0 → máximo</span></div>
 </section>
@@ -55,6 +63,31 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 .info ul{padding-left:18px;margin:0}
 .ref{max-width:1240px;margin:0 auto 36px;padding:0 16px;font-size:13px;color:var(--mute)}
 </style>
+<style>
+.via{max-width:1240px;margin:22px auto 0;padding:0 16px}
+.via h2{font-size:20px;margin:0 0 10px}
+.via table{width:100%;border-collapse:collapse;font-size:15px}
+.via th,.via td{text-align:left;padding:9px 10px;border-bottom:1px solid #444;vertical-align:top}
+.via th{color:#b8b8b8;font-weight:500;font-size:13px}
+.via td:nth-child(2){font-weight:600;color:#fff;white-space:nowrap}
+.via .note{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:600px){.via td:nth-child(2){white-space:normal}}
+</style>
+<section class="via">
+<h2>¿Es viable? Lo que dice la simulación</h2>
+<table>
+<thead><tr><th>Dato</th><th>Valor</th><th>Qué indica</th></tr></thead>
+<tbody>
+<tr><td>Frecuencia del modo de trabajo</td><td>2,256 MHz (Ansys) · 2,2 MHz medida [1]</td><td>El modelo reproduce el chip real con un 2,5 % de diferencia.</td></tr>
+<tr><td>Masa del resonador</td><td>1,02 ng (Ansys)</td><td>Masa tan pequeña que unos femtogramos ya se notan.</td></tr>
+<tr><td>Sensibilidad estimada</td><td>≈ 1,1–1,2 Hz por fg</td><td>Cuánto baja f cuando el P4V capta acetona.</td></tr>
+<tr><td>Separación de modos</td><td>−1,25 MHz (modo 1) · +0,85 MHz (modo 3)</td><td>Modos bien separados: el oscilador no salta a otro modo.</td></tr>
+<tr><td>Escala en AR</td><td>×4900 (61 µm → 30 cm)</td><td>Para hacerse una idea del tamaño real.</td></tr>
+</tbody>
+</table>
+<p class="note">Sensibilidad: estimación a partir de la simulación con Δf/Δm ≈ f/2m (1,11 Hz/fg con la masa total; 1,20 Hz/fg con la masa de la placa, que es la que se mueve en este modo). No es un dato de [1].</p>
+</section>
+
 <section class="info">
 <div>
 <h2>Qué se ve</h2>
@@ -82,6 +115,8 @@ const mv=document.getElementById('mv'),pb=document.getElementById('play');
 pb.addEventListener('click',()=>{if(mv.paused){mv.play();pb.textContent='Pausar'}else{mv.pause();pb.textContent='Reanudar'}});
 document.getElementById('top').addEventListener('click',()=>{mv.cameraOrbit='0deg 0deg auto'});
 document.getElementById('iso').addEventListener('click',()=>{mv.cameraOrbit='35deg 60deg auto'});
+const lb=document.getElementById('lab');
+lb.addEventListener('click',()=>{const off=mv.classList.toggle('nolabels');lb.textContent=off?'Mostrar etiquetas':'Ocultar etiquetas';lb.setAttribute('aria-pressed',String(!off))});
 }
 </script>
 </body>
