@@ -12,6 +12,12 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.arwrap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.arwrap .arbtn{position:static;transform:none;background:radial-gradient(circle at 35% 30%,#ff8a4c 0%,#e4460a 45%,#a82e04 100%);border-top:1px solid rgba(255,255,255,.35)!important;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 6px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.55);width:64px;height:64px;min-height:64px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px Inter,sans-serif;letter-spacing:.06em;animation:arpulse 1.6s ease-out 4}
+@keyframes arpulse{0%{box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 6px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.55),0 0 0 0 rgba(228,70,10,.6)}100%{box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 6px rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.55),0 0 0 16px rgba(228,70,10,0)}}
+@media (prefers-reduced-motion:reduce){.arwrap .arbtn{animation:none}}
+.arhint{position:relative;background:rgba(20,20,20,.82);color:#fff;font:500 13px Inter,sans-serif;line-height:1.3;text-align:center;padding:7px 12px;border-radius:10px;pointer-events:none}
+.arhint:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:rgba(20,20,20,.82)}
 </style>
 </head>
 <body>
@@ -52,7 +58,7 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 <section class="stage">
 <div class="mvwrap">
 <model-viewer id="mv" src="pr2_modo5.glb?v=2" alt="Modelo 3D del resonador PR2: placa de 150 × 150 µm anclada por cuatro folded beams que oscila en el plano, en la dirección x" camera-controls touch-action="pan-y" autoplay ar ar-modes="scene-viewer webxr quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
-<button slot="ar-button" class="arbtn" aria-label="Pulsa y míralo en realidad aumentada">Pulsa y míralo en AR</button>
+<div slot="ar-button" class="arwrap"><div class="arhint">Pulsa aquí para activar<br>la realidad aumentada</div><button type="button" class="arbtn" aria-label="Activar la realidad aumentada">AR</button></div>
 <button type="button" class="hs r" slot="hotspot-anclaje" data-step="1" style="--c:#4686fb" data-position="0.0855m 0.0014m 0.1500m" data-normal="0m 1m 0m" aria-label="Fixed Support ×4"><span class="dot"></span><span class="lab"><i>Fixed Support</i> ×4</span></button>
 <button type="button" class="hs r" slot="hotspot-beam" data-step="2" style="--c:#1ae4b6" data-position="0.1159m 0.0014m 0.1135m" data-normal="0m 1m 0m" aria-label="Folded beam, L 50, W 4, t 2,45 µm"><span class="dot"></span><span class="lab"><i>Folded beam</i> · L 50 · W 4 · t 2,45 µm</span></button>
 <button type="button" class="hs" slot="hotspot-placa" data-step="3" style="--c:#e4460a" data-position="-0.0468m 0.0014m -0.0410m" data-normal="0m 1m 0m" aria-label="Placa MET4, 150 × 150 µm, t 0,85 µm"><span class="dot"></span><span class="lab">Placa MET4 · 150 × 150 · t 0,85 µm</span></button>
