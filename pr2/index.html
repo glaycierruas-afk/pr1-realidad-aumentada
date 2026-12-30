@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR2 en realidad aumentada</title>
+<meta name="claude:search" content="Visor 3D y de realidad aumentada del resonador CMOS-MEMS PR2 con su modo de vibración animado, calculado con Ansys. Se puede girar el modelo y verlo en el espacio real con la cámara del móvil. Fondo grafito con acento verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b2b2b;--panel:#3d3d3d;--ink:#f2f2f2;--mute:#b8b8b8;--acc:#1f9e6e;--uab:#006747}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 16px 8px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mute);margin:0;font-size:15px}
+</style>
+<header>
+<h1>PR2 vibrando en su modo de trabajo</h1>
+<p class="sub">Resonador CMOS-MEMS del artículo de Perelló-Roig <i>et al.</i>, <i>Lab Chip</i> 2021 [1] · modo 5 calculado con Ansys a 381,7 kHz (f₀ medida: 380 kHz)</p>
+</header>
+
+<style>
+.stage{max-width:1240px;margin:0 auto;padding:0 16px}
+model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:10px;--poster-color:#1e1e1e}
+.arbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--uab);color:#fff;border:0;border-radius:24px;padding:12px 26px;font:600 16px Inter,sans-serif;min-height:44px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+.bar button{background:var(--panel);color:var(--ink);border:1px solid #555;border-radius:8px;width:48px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bar button svg{width:24px;height:24px}
+.bar button:focus-visible,.arbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.escala{font-size:13px;color:var(--mute);margin:0 0 6px}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.hs{position:relative;width:16px;height:16px;padding:0;margin:0;border:0;background:none;cursor:pointer;--lx:50%}
+.hs .dot{display:block;width:12px;height:12px;margin:2px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px #000}
+.hs:not([data-visible]) .dot{opacity:.35}
+.hs .lab{position:absolute;left:50%;bottom:100%;margin-bottom:24px;transform:translateX(calc(-1 * var(--lx)));background:rgba(25,25,25,.92);color:#fff;border:1.5px solid var(--c);border-radius:6px;padding:4px 8px;font:500 12px Inter,sans-serif;white-space:nowrap;opacity:0;transition:opacity .45s;pointer-events:none}
+.hs .lab::after{content:"";position:absolute;left:var(--lx);top:100%;margin-top:1.5px;width:1.5px;height:24px;background:var(--c)}
+.hs.show .lab{opacity:1}
+.hs.r{--lx:88%}
+.hs:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:50%}
+.nolabels .hs{display:none}
+.mvwrap{position:relative}
+.triad{position:absolute;left:10px;bottom:10px;width:84px;height:84px;pointer-events:none}
+.triad text{font:600 12px Inter,sans-serif}
+.ramp{height:10px;flex:1;max-width:160px;min-width:50px;border-radius:5px;background:linear-gradient(90deg,#30123b,#4686fb,#1ae4b6,#a2fc3c,#fabb39,#e4460a,#7a0403)}
+</style>
+<section class="stage">
+<div class="mvwrap">
+<model-viewer id="mv" src="pr2_modo5.glb?v=1" alt="Modelo 3D del resonador PR2: placa de 150 × 150 µm anclada por cuatro folded beams que oscila en el plano, en la dirección x" camera-controls touch-action="pan-y" autoplay ar ar-modes="scene-viewer webxr quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
+<button slot="ar-button" class="arbtn" aria-label="3D en realidad aumentada">3D (AR)</button>
+<button type="button" class="hs r" slot="hotspot-anclaje" data-step="1" style="--c:#4686fb" data-position="0.0855m 0.0014m 0.1500m" data-normal="0m 1m 0m" aria-label="Fixed Support ×4"><span class="dot"></span><span class="lab"><i>Fixed Support</i> ×4</span></button>
+<button type="button" class="hs r" slot="hotspot-beam" data-step="2" style="--c:#1ae4b6" data-position="0.1159m 0.0014m 0.1135m" data-normal="0m 1m 0m" aria-label="Folded beam, W 4 µm"><span class="dot"></span><span class="lab"><i>Folded beam</i> · W 4 µm</span></button>
+<button type="button" class="hs" slot="hotspot-placa" data-step="3" style="--c:#e4460a" data-position="-0.0468m 0.0014m -0.0410m" data-normal="0m 1m 0m" aria-label="Placa MET4, 150 × 150 µm, t 0,85 µm"><span class="dot"></span><span class="lab">Placa MET4 · 150 × 150 · t 0,85 µm</span></button>
+<button type="button" class="hs" slot="hotspot-perim" data-step="4" style="--c:#e4460a" data-position="-0.0861m 0.0014m 0.0117m" data-normal="0m 1m 0m" aria-label="Perímetro MET3 + MET4, 2,45 µm"><span class="dot"></span><span class="lab">Perímetro MET3 + MET4 · 2,45 µm</span></button>
+<button type="button" class="hs" slot="hotspot-modo" data-step="5" style="--c:#9aa0a6" data-position="0.0351m 0.0014m 0.0468m" data-normal="0m 1m 0m" aria-label="Modo 5, 381,7 kHz"><span class="dot"></span><span class="lab">Modo 5 · 381,7 kHz</span></button>
+</model-viewer>
+<svg class="triad" id="triad" viewBox="-42 -42 84 84" aria-hidden="true"></svg>
+</div>
+<div class="bar">
+<button id="play" type="button" title="pausar" aria-label="pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="icoPause" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path id="icoPlay" d="M8 5.5v13l11-6.5z" fill="currentColor" style="display:none"/></svg></button>
+<button id="view" type="button" title="superior" aria-label="superior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path id="cubeTop" d="M12 3 20 7.5 12 12 4 7.5Z" fill="#1f9e6e" stroke="#1f9e6e"/><path d="M4 7.5V16.5L12 21V12M20 7.5V16.5L12 21"/></svg></button>
+<button id="lab" type="button" title="etiquetas" aria-label="etiquetas" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7l8.8 8.8a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/><path id="tagOff" d="M3 21 21 3" style="display:none"/></svg></button>
+</div>
+<p class="escala">Modelo a escala ×1170: 256 µm se ven como 30 cm.</p>
+<div class="scale"><span>Desplazamiento relativo |u|:</span><span>0</span><span class="ramp" aria-hidden="true"></span><span>máximo</span></div>
+</section>
+
+<style>
+.info{max-width:1240px;margin:22px auto 32px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.info div{background:var(--panel);border-radius:10px;padding:16px 18px}
+.info h2{font-size:17px;margin:0 0 6px;color:#fff}
+.info p,.info li{font-size:15px;color:#ddd;margin:0 0 6px}
+.info ul{padding-left:18px;margin:0}
+.info .just{text-align:justify;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}
+.ref{max-width:1240px;margin:0 auto 36px;padding:0 16px;font-size:13px;color:var(--mute)}
+.ref p{margin:0 0 8px}
+.ref a{color:#7fd1ae}
+</style>
+<style>
+.via{max-width:1240px;margin:26px auto 0;padding:0 16px}
+.via h2{font-size:20px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h3{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 4px}
+.card .v{font-size:19px;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.3}
+.card .v span{font-size:14px;font-weight:400;color:#ddd}
+.card p{font-size:14px;color:#ddd;margin:0}
+.card .nw{white-space:nowrap;font-weight:600}
+.card small{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+</style>
+<section class="via">
+<h2>Resultados de la simulación en Ansys</h2>
+<div class="cards">
+<div class="card"><h3>Frecuencia del modo 5 (modo de trabajo)</h3><p class="v">381,7 kHz <span>(Ansys) · 380 kHz medida [1]</span></p><p>El modelo reproduce el chip real: solo un 0,4 % por encima de la medida.</p></div>
+<div class="card"><h3>Masa del resonador</h3><p class="v">67,0 ng <span>(Ansys)</span></p><p>Unas 65 veces más masa que el PR1: más robusto, menos sensible.</p></div>
+<div class="card"><h3>Sensibilidad estimada</h3><p class="v">≈ 2,8 Hz/pg</p><p>1 pg (10⁻¹² g) de acetona en el P4V → −2,8 Hz.</p><small>Estimado (Δf/Δm ≈ f/2m), no de [1].</small></div>
+<div class="card"><h3>Separación de modos</h3><p class="v"><b class="nw">−32,0 kHz <span>(modo 4)</span></b> · <b class="nw">+28,8 kHz <span>(modo 6)</span></b></p><p>Modos vecinos más cerca que en el PR1, pero separados: el oscilador sigue en el modo 5.</p></div>
+</div>
+</section>
+
+<section class="info">
+<div>
+<h2>Cómo vibra</h2>
+<p class="just">La placa de MET4 se desplaza de lado a lado en su propio plano (eje x), hacia los electrodos laterales, mientras los cuatro <i>folded beams</i> se doblan. Es el modo que usa el sensor: cuando el P4V absorbe acetona, la masa aumenta y la frecuencia baja [1].</p>
+</div>
+<div>
+<h2>Cómo explorarlo</h2>
+<ul>
+<li>Arrastra para girar y pellizca para acercar.</li>
+<li>Pulsa <b>3D (AR)</b> y apunta a una mesa para ver el resonador en tu espacio.</li>
+<li>⏸/▶ pausa o reproduce la vibración y las etiquetas; toca un punto de color para ver su etiqueta.</li>
+<li>Colores: azul en los <i>Fixed Support</i> (fijos), verde en los <i>folded beams</i>, rojo en la placa (máximo desplazamiento). Ejes X, Y, Z como en Ansys: la placa vibra en x.</li>
+</ul>
+</div>
+<div>
+<h2>Modelo y simulación</h2>
+<p class="just">Análisis modal en Ansys Mechanical (50 864 nodos), con <i>Fixed Support</i> en los extremos de los <i>folded beams</i>. Núcleo MET4 con propiedades equivalentes a sus agujeros (E = 79 GPa, ρ = 2520 kg/m³); perímetro y vigas, pila MET3 + SiO₂ + MET4 (E = 106 GPa, ρ = 2674 kg/m³). Cotas del serpentín estimadas de la SEM de [1], Fig. 1b. El desplazamiento está exagerado para que se vea: el real es nanométrico.</p>
+</div>
+</section>
+<div class="ref">
+<p>[1] R. Perelló-Roig, J. Verd, S. Bota, B. Soberats, A. Costa, J. Segura, <i>Lab Chip</i>, 2021, 21, 3307–3315. DOI: <a href="https://doi.org/10.1039/D1LC00484K">10.1039/D1LC00484K</a>.</p>
+<p>Póster MNS · UAB 26·27 · G. Erruas y M. Física.<br>Simulación: Ansys Mechanical (autoras) · Modelo 3D: Python (PyVista, pygltflib) · Visor y RA: model-viewer · Alojamiento: GitHub Pages · Programación: Claude (IA, Anthropic).</p>
+</div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const mv=document.getElementById('mv');
+const setTip=(b,t)=>{b.title=t;b.setAttribute('aria-label',t)};
+/* etiquetas en secuencia: Fixed Support -> folded beam -> placa -> perímetro -> modo */
+const hs=[...mv.querySelectorAll('.hs')].sort((a,b)=>a.dataset.step-b.dataset.step);
+let timers=[];
+const clear=()=>{timers.forEach(clearTimeout);timers=[];hs.forEach(h=>h.classList.remove('show'))};
+const tour=()=>{clear();hs.forEach((h,i)=>{timers.push(setTimeout(()=>{hs.forEach(x=>x.classList.remove('show'));h.classList.add('show')},400+i*2600))});timers.push(setTimeout(()=>hs.forEach(x=>x.classList.remove('show')),400+hs.length*2600))};
+hs.forEach(h=>h.addEventListener('click',()=>{const on=!h.classList.contains('show');clear();if(on)h.classList.add('show')}));
+mv.addEventListener('load',tour,{once:true});
+/* un solo botón: pausa / reproduce vibración y etiquetas */
+const pb=document.getElementById('play'),icoPause=document.getElementById('icoPause'),icoPlay=document.getElementById('icoPlay');
+pb.addEventListener('click',()=>{if(mv.paused){mv.play();tour();icoPause.style.display='';icoPlay.style.display='none';setTip(pb,'pausar')}else{mv.pause();clear();icoPause.style.display='none';icoPlay.style.display='';setTip(pb,'reproducir')}});
+/* vista superior / isométrica */
+const vb=document.getElementById('view'),cubeTop=document.getElementById('cubeTop');let isTop=false;
+vb.addEventListener('click',()=>{isTop=!isTop;mv.cameraOrbit=isTop?'0deg 0deg auto':'35deg 60deg auto';cubeTop.setAttribute('fill',isTop?'none':'#1f9e6e');cubeTop.setAttribute('stroke',isTop?'currentColor':'#1f9e6e');setTip(vb,isTop?'isométrica':'superior')});
+/* mostrar / ocultar etiquetas */
+const lb=document.getElementById('lab'),tagOff=document.getElementById('tagOff');
+lb.addEventListener('click',()=>{const off=mv.classList.toggle('nolabels');tagOff.style.display=off?'':'none';lb.setAttribute('aria-pressed',String(!off))});
+/* ejes de Ansys (X, Y, Z) en la esquina; glTF: X=x, Y=z, Z=-y */
+const tri=document.getElementById('triad'),NS='http://www.w3.org/2000/svg';
+const AX=[['X',[1,0,0],'#ff6b6b'],['Y',[0,0,-1],'#4cd38a'],['Z',[0,1,0],'#6aa8ff']];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+let inAR=false,triRaf=0;const triEls={};
+const drawTriad=()=>{triRaf=0;if(inAR)return;const o=mv.getCameraOrbit(),t=o.theta,p=o.phi;
+const pos=[Math.sin(p)*Math.sin(t),Math.cos(p),Math.sin(p)*Math.cos(t)];
+const r=[Math.cos(t),0,-Math.sin(t)],u=cross(r,pos.map(v=>-v));
+const items=AX.map(([n,v,c])=>({n,c,x:dot(v,r)*26,y:-dot(v,u)*26,z:dot(v,pos)})).sort((a,b)=>a.z-b.z);
+if(!triEls.bg){const bg=document.createElementNS(NS,'circle');bg.setAttribute('r','40');bg.setAttribute('fill','rgba(20,20,20,.55)');tri.append(bg);triEls.bg=bg;
+AX.forEach(([n,,c])=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',0);l.setAttribute('y1',0);l.setAttribute('stroke',c);l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');const tx=document.createElementNS(NS,'text');tx.setAttribute('text-anchor','middle');tx.setAttribute('fill',c);tx.textContent=n;tri.append(l,tx);triEls[n]={l,tx}})}
+items.forEach(({n,x,y})=>{const {l,tx}=triEls[n];tri.append(l,tx);l.setAttribute('x2',x);l.setAttribute('y2',y);const k=Math.hypot(x,y)||1;tx.setAttribute('x',x+7*x/k);tx.setAttribute('y',y+7*y/k+4)})};
+mv.addEventListener('camera-change',()=>{if(!triRaf)triRaf=requestAnimationFrame(drawTriad)});mv.addEventListener('load',drawTriad);
+/* firma (nombre, autoras, crédito): oculta en la página, visible solo en RA / vista Objeto */
+const setTxt=on=>{const m=mv.model&&mv.model.materials.find(x=>x.name==='texto');if(!m)return;m.pbrMetallicRoughness.setBaseColorFactor([1,1,1,on?1:0])};
+mv.addEventListener('load',()=>setTxt(false));
+mv.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.arbtn'))setTxt(true)},true);
+mv.addEventListener('ar-status',e=>{const st=e.detail.status;if(st==='session-started'){inAR=true;mv.classList.add('nolabels');setTxt(true)}if(st==='not-presenting'||st==='failed'){inAR=false;mv.classList.toggle('nolabels',lb.getAttribute('aria-pressed')==='false');setTxt(false);drawTriad()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!mv.arStatus||mv.arStatus==='not-presenting')setTxt(false)},400)});
+window.__setTxt=setTxt;
+}
+</script>
+</body>
+</html>
