@@ -49,7 +49,7 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 </style>
 <section class="stage">
 <div class="mvwrap">
-<model-viewer id="mv" src="pr1_modo2.glb?v=9" alt="Modelo 3D del resonador PR1: placa con 42 release holes y cuatro beams rectos que oscila en el plano, en la dirección y" camera-controls touch-action="pan-y" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
+<model-viewer id="mv" src="pr1_modo2.glb?v=10" alt="Modelo 3D del resonador PR1: placa con 42 release holes y cuatro beams rectos que oscila en el plano, en la dirección y" camera-controls touch-action="pan-y" autoplay ar ar-modes="scene-viewer webxr quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
 <button slot="ar-button" class="arbtn">Verlo en mi espacio (AR)</button>
 <button type="button" class="hs r" slot="hotspot-anclaje" data-step="1" style="--c:#4686fb" data-position="0.1500m 0.0000m 0.0226m" data-normal="1m 0m 0m" aria-label="Fixed Support ×4"><span class="dot"></span><span class="lab"><i>Fixed Support</i> ×4</span></button>
 <button type="button" class="hs r" slot="hotspot-beam" data-step="2" style="--c:#1ae4b6" data-position="0.1254m 0.0021m -0.0226m" data-normal="0m 1m 0m" aria-label="Beam recto, L 10, W 0,8 µm"><span class="dot"></span><span class="lab"><i>Beam</i> recto · L 10 · W 0,8 µm</span></button>
@@ -146,20 +146,20 @@ const tri=document.getElementById('triad'),NS='http://www.w3.org/2000/svg';
 const AX=[['X',[1,0,0],'#ff6b6b'],['Y',[0,0,-1],'#4cd38a'],['Z',[0,1,0],'#6aa8ff']];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-const drawTriad=()=>{const o=mv.getCameraOrbit(),t=o.theta,p=o.phi;
+let inAR=false,triRaf=0;const triEls={};
+const drawTriad=()=>{triRaf=0;if(inAR)return;const o=mv.getCameraOrbit(),t=o.theta,p=o.phi;
 const pos=[Math.sin(p)*Math.sin(t),Math.cos(p),Math.sin(p)*Math.cos(t)];
 const r=[Math.cos(t),0,-Math.sin(t)],u=cross(r,pos.map(v=>-v));
 const items=AX.map(([n,v,c])=>({n,c,x:dot(v,r)*26,y:-dot(v,u)*26,z:dot(v,pos)})).sort((a,b)=>a.z-b.z);
-tri.replaceChildren();
-const bg=document.createElementNS(NS,'circle');bg.setAttribute('r','40');bg.setAttribute('fill','rgba(20,20,20,.55)');tri.append(bg);
-items.forEach(({n,c,x,y})=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',0);l.setAttribute('y1',0);l.setAttribute('x2',x);l.setAttribute('y2',y);l.setAttribute('stroke',c);l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');
-const tx=document.createElementNS(NS,'text');const k=Math.hypot(x,y)||1;tx.setAttribute('x',x+7*x/k);tx.setAttribute('y',y+7*y/k+4);tx.setAttribute('text-anchor','middle');tx.setAttribute('fill',c);tx.textContent=n;tri.append(l,tx)})};
-mv.addEventListener('camera-change',drawTriad);mv.addEventListener('load',drawTriad);
+if(!triEls.bg){const bg=document.createElementNS(NS,'circle');bg.setAttribute('r','40');bg.setAttribute('fill','rgba(20,20,20,.55)');tri.append(bg);triEls.bg=bg;
+AX.forEach(([n,,c])=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',0);l.setAttribute('y1',0);l.setAttribute('stroke',c);l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');const tx=document.createElementNS(NS,'text');tx.setAttribute('text-anchor','middle');tx.setAttribute('fill',c);tx.textContent=n;tri.append(l,tx);triEls[n]={l,tx}})}
+items.forEach(({n,x,y})=>{const {l,tx}=triEls[n];tri.append(l,tx);l.setAttribute('x2',x);l.setAttribute('y2',y);const k=Math.hypot(x,y)||1;tx.setAttribute('x',x+7*x/k);tx.setAttribute('y',y+7*y/k+4)})};
+mv.addEventListener('camera-change',()=>{if(!triRaf)triRaf=requestAnimationFrame(drawTriad)});mv.addEventListener('load',drawTriad);
 /* firma (nombre, autoras, crédito): oculta en la página, visible solo en RA / vista Objeto */
 const setTxt=on=>{const m=mv.model&&mv.model.materials.find(x=>x.name==='texto');if(!m)return;m.pbrMetallicRoughness.setBaseColorFactor([1,1,1,on?1:0])};
 mv.addEventListener('load',()=>setTxt(false));
 mv.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.arbtn'))setTxt(true)},true);
-mv.addEventListener('ar-status',e=>{const st=e.detail.status;if(st==='session-started')setTxt(true);if(st==='not-presenting'||st==='failed')setTxt(false)});
+mv.addEventListener('ar-status',e=>{const st=e.detail.status;if(st==='session-started'){inAR=true;mv.classList.add('nolabels');setTxt(true)}if(st==='not-presenting'||st==='failed'){inAR=false;mv.classList.toggle('nolabels',lb.getAttribute('aria-pressed')==='false');setTxt(false);drawTriad()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!mv.arStatus||mv.arStatus==='not-presenting')setTxt(false)},400)});
 window.__setTxt=setTxt;
 }
