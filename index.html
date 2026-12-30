@@ -33,20 +33,34 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 .bar button{background:var(--panel);color:var(--ink);border:1px solid #555;border-radius:8px;padding:10px 16px;font:500 15px Inter,sans-serif;min-height:44px;cursor:pointer}
 .bar button:focus-visible,.arbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .scale{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
-.hs{background:rgba(30,30,30,.88);color:#fff;border:1px solid #1f9e6e;border-radius:6px;padding:4px 8px;font:500 12px Inter,sans-serif;white-space:nowrap;transform:translateY(-120%);pointer-events:none}
-.hs-mode{border-color:#fabb39}
+.hs{position:relative;width:16px;height:16px;padding:0;margin:0;border:0;background:none;cursor:pointer;--lx:50%}
+.hs .dot{display:block;width:12px;height:12px;margin:2px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px #000}
+.hs:not([data-visible]) .dot{opacity:.35}
+.hs .lab{position:absolute;left:50%;bottom:100%;margin-bottom:24px;transform:translateX(calc(-1 * var(--lx)));background:rgba(25,25,25,.92);color:#fff;border:1.5px solid var(--c);border-radius:6px;padding:4px 8px;font:500 12px Inter,sans-serif;white-space:nowrap;opacity:0;transition:opacity .45s;pointer-events:none}
+.hs .lab::after{content:"";position:absolute;left:var(--lx);top:100%;margin-top:1.5px;width:1.5px;height:24px;background:var(--c)}
+.hs.show .lab{opacity:1}
+.hs.r{--lx:88%}
+.hs:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:50%}
 .nolabels .hs{display:none}
+.mvwrap{position:relative}
+.triad{position:absolute;left:10px;bottom:10px;width:84px;height:84px;pointer-events:none}
+.triad text{font:600 12px Inter,sans-serif}
 .ramp{height:10px;width:160px;border-radius:5px;background:linear-gradient(90deg,#30123b,#4686fb,#1ae4b6,#a2fc3c,#fabb39,#e4460a,#7a0403)}
 </style>
 <section class="stage">
-<model-viewer id="mv" src="pr1_modo2.glb" alt="Modelo 3D del resonador PR1: placa con 42 agujeros y cuatro vigas que oscila en el plano" camera-controls touch-action="pan-y" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
+<div class="mvwrap">
+<model-viewer id="mv" src="pr1_modo2.glb" alt="Modelo 3D del resonador PR1: placa con 42 release holes y cuatro beams rectos que oscila en el plano, en la dirección y que marca la flecha gris" camera-controls touch-action="pan-y" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="0.6" exposure="1.1" camera-orbit="35deg 60deg auto" interaction-prompt="none">
 <button slot="ar-button" class="arbtn">Verlo en mi espacio (AR)</button>
-<div class="hs" slot="hotspot-placa" data-position="-0.0393m 0.0025m -0.0098m" data-normal="0m 1m 0m">Placa MET4 · 41 × 10 × 0,85 µm · 42 agujeros de liberación</div>
-<div class="hs" slot="hotspot-viga" data-position="0.1254m 0.0025m -0.0226m" data-normal="0m 1m 0m">Viga recta · 10 × 0,8 µm</div>
-<div class="hs" slot="hotspot-anclaje" data-position="0.15m 0m 0.0226m" data-normal="1m 0m 0m">Anclaje fijo (×4)</div>
-<div class="hs hs-mode" slot="hotspot-modo" data-position="0.0393m 0.0025m -0.0246m" data-normal="0m 1m 0m">↕ Modo 2 · 2,256 MHz · vibra en el plano (y)</div>
+<button type="button" class="hs r" slot="hotspot-anclaje" data-step="1" style="--c:#4686fb" data-position="0.1500m 0.0000m 0.0226m" data-normal="1m 0m 0m" aria-label="Fixed Support ×4"><span class="dot"></span><span class="lab"><i>Fixed Support</i> ×4</span></button>
+<button type="button" class="hs r" slot="hotspot-beam" data-step="2" style="--c:#1ae4b6" data-position="0.1254m 0.0021m -0.0226m" data-normal="0m 1m 0m" aria-label="Beam recto, L 10, W 0,8 µm"><span class="dot"></span><span class="lab"><i>Beam</i> recto · L 10 · W 0,8 µm</span></button>
+<button type="button" class="hs" slot="hotspot-placa" data-step="3" style="--c:#e4460a" data-position="-0.0393m 0.0021m -0.0098m" data-normal="0m 1m 0m" aria-label="Placa MET4, L 41, W 10, t 0,85 µm"><span class="dot"></span><span class="lab">Placa MET4 · L 41 · W 10 · t 0,85 µm</span></button>
+<button type="button" class="hs r" slot="hotspot-holes" data-step="4" style="--c:#e4460a" data-position="0.0863m 0.0021m 0.0135m" data-normal="0m 1m 0m" aria-label="Release holes"><span class="dot"></span><span class="lab"><i>Release holes</i></span></button>
+<button type="button" class="hs" slot="hotspot-modo" data-step="5" style="--c:#9aa0a6" data-position="0.0000m 0.0021m -0.0541m" data-normal="0m 1m 0m" aria-label="Modo 2, 2,26 MHz"><span class="dot"></span><span class="lab">Modo 2 · 2,26 MHz</span></button>
 </model-viewer>
+<svg class="triad" id="triad" viewBox="-42 -42 84 84" aria-hidden="true"></svg>
+</div>
 <div class="bar">
+<button id="tour" type="button">▶ Recorrido</button>
 <button id="play" type="button">Pausar</button>
 <button id="top" type="button">Vista desde arriba</button>
 <button id="iso" type="button">Vista isométrica</button>
@@ -91,19 +105,21 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 <section class="info">
 <div>
 <h2>Qué se ve</h2>
-<p>La placa de MET4 (41 × 10 × 0,85 µm) se desplaza de lado a lado, en su propio plano, mientras las cuatro vigas rectas (10 × 0,8 µm) se doblan. Es el modo que usa el sensor: al absorber acetona, la masa aumenta y esta frecuencia baja.</p>
+<p>La placa de MET4 (41 × 10 × 0,85 µm) se desplaza de lado a lado, en su propio plano, mientras los cuatro <i>beams</i> rectos (10 × 0,8 µm) se doblan. Es el modo que usa el sensor: al absorber acetona, la masa aumenta y esta frecuencia baja.</p>
 </div>
 <div>
 <h2>Cómo usarlo</h2>
 <ul>
 <li>Arrastra para girar y pellizca para acercar.</li>
 <li>En el móvil, pulsa «Verlo en mi espacio» y apunta a una mesa.</li>
-<li>Las vigas, en azul, apenas se mueven en los anclajes; la placa, en rojo, es la que más se desplaza.</li>
+<li>Las etiquetas aparecen una a una; toca un punto de color para volver a verla o pulsa «▶ Recorrido».</li>
+<li>El color del punto es el de esa zona en el mapa de desplazamiento: azul en los <i>Fixed Support</i> (no se mueven), verde en los <i>beams</i>, rojo en la placa, que es la que más se desplaza.</li>
+<li>Los ejes X, Y, Z de la esquina son los del modelo de Ansys; la flecha gris marca la dirección en la que vibra la placa (eje y).</li>
 </ul>
 </div>
 <div>
 <h2>Cómo se hizo</h2>
-<p>Análisis modal en Ansys Mechanical (85 132 nodos), anclajes fijos en los extremos de las vigas, E = 131 GPa, ρ = 3000 kg/m³. Agujeros según la SEM de [1], Fig. 1a; la fila central, deducida por alineación. El desplazamiento está exagerado para que se vea: el real es nanométrico. Modelo a escala ×5000 aprox. (61 µm → 30 cm).</p>
+<p>Análisis modal en Ansys Mechanical (85 132 nodos), anclajes fijos en los extremos de las vigas, E = 131 GPa, ρ = 3000 kg/m³. 42 <i>release holes</i> contados en la SEM de [1], Fig. 1a (los autores no los nombran); la fila central, deducida por alineación. El desplazamiento está exagerado para que se vea: el real es nanométrico. Modelo a escala ×5000 aprox. (61 µm → 30 cm).</p>
 </div>
 </section>
 <p class="ref">[1] R. Perelló-Roig, J. Verd, S. Bota, B. Soberats, A. Costa, J. Segura, <i>Lab Chip</i>, 2021, 21, 3307–3315. DOI: 10.1039/D1LC00484K. · Póster MNS 2026-27, UAB · G. Erruas y M. Física. Página y modelo 3D elaborados con ayuda de IA (Claude, Anthropic) a partir de la simulación de las autoras.</p>
@@ -117,6 +133,28 @@ document.getElementById('top').addEventListener('click',()=>{mv.cameraOrbit='0de
 document.getElementById('iso').addEventListener('click',()=>{mv.cameraOrbit='35deg 60deg auto'});
 const lb=document.getElementById('lab');
 lb.addEventListener('click',()=>{const off=mv.classList.toggle('nolabels');lb.textContent=off?'Mostrar etiquetas':'Ocultar etiquetas';lb.setAttribute('aria-pressed',String(!off))});
+/* etiquetas en secuencia: Fixed Support -> beam -> placa -> release holes -> modo */
+const hs=[...mv.querySelectorAll('.hs')].sort((a,b)=>a.dataset.step-b.dataset.step);
+let timers=[];
+const clear=()=>{timers.forEach(clearTimeout);timers=[];hs.forEach(h=>h.classList.remove('show'))};
+const tour=()=>{clear();hs.forEach((h,i)=>{timers.push(setTimeout(()=>{hs.forEach(x=>x.classList.remove('show'));h.classList.add('show')},400+i*2600))});timers.push(setTimeout(()=>hs.forEach(x=>x.classList.remove('show')),400+hs.length*2600))};
+document.getElementById('tour').addEventListener('click',tour);
+hs.forEach(h=>h.addEventListener('click',()=>{const on=!h.classList.contains('show');clear();if(on)h.classList.add('show')}));
+mv.addEventListener('load',tour,{once:true});
+/* ejes de Ansys (X, Y, Z) en la esquina; glTF: X=x, Y=z, Z=-y */
+const tri=document.getElementById('triad'),NS='http://www.w3.org/2000/svg';
+const AX=[['X',[1,0,0],'#ff6b6b'],['Y',[0,0,-1],'#4cd38a'],['Z',[0,1,0],'#6aa8ff']];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const drawTriad=()=>{const o=mv.getCameraOrbit(),t=o.theta,p=o.phi;
+const pos=[Math.sin(p)*Math.sin(t),Math.cos(p),Math.sin(p)*Math.cos(t)];
+const r=[Math.cos(t),0,-Math.sin(t)],u=cross(r,pos.map(v=>-v));
+const items=AX.map(([n,v,c])=>({n,c,x:dot(v,r)*26,y:-dot(v,u)*26,z:dot(v,pos)})).sort((a,b)=>a.z-b.z);
+tri.replaceChildren();
+const bg=document.createElementNS(NS,'circle');bg.setAttribute('r','40');bg.setAttribute('fill','rgba(20,20,20,.55)');tri.append(bg);
+items.forEach(({n,c,x,y})=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',0);l.setAttribute('y1',0);l.setAttribute('x2',x);l.setAttribute('y2',y);l.setAttribute('stroke',c);l.setAttribute('stroke-width','3');l.setAttribute('stroke-linecap','round');
+const tx=document.createElementNS(NS,'text');const k=Math.hypot(x,y)||1;tx.setAttribute('x',x+7*x/k);tx.setAttribute('y',y+7*y/k+4);tx.setAttribute('text-anchor','middle');tx.setAttribute('fill',c);tx.textContent=n;tri.append(l,tx)})};
+mv.addEventListener('camera-change',drawTriad);mv.addEventListener('load',drawTriad);
 }
 </script>
 </body>
