@@ -43,6 +43,7 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 .bar button{background:var(--panel);color:var(--ink);border:1px solid #555;border-radius:8px;width:48px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .bar button svg{width:24px;height:24px}
 .bar button:focus-visible,.arbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cnt{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin:8px 0 0}.cnt svg{width:14px;height:14px;flex:none}.cnt .sep{margin:0 4px;opacity:.6}
 .escala{font-size:13px;color:var(--mute);margin:0 0 6px}
 .scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);white-space:nowrap}
 .hs{position:relative;width:16px;height:16px;padding:0;margin:0;border:0;background:none;cursor:pointer;--lx:50%}
@@ -78,6 +79,7 @@ model-viewer{width:100%;height:min(62vh,560px);background:#1e1e1e;border-radius:
 </div>
 <p class="escala">Modelo a escala ×4900: 61 µm se ven como 30 cm.</p>
 <div class="scale"><span>Desplazamiento relativo |u|:</span><span>0</span><span class="ramp" aria-hidden="true"></span><span>máximo</span></div>
+<p class="cnt" id="cnt" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span id="cntV">0</span>&nbsp;visualizaciones<span class="sep">·</span><svg viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/></svg><span id="cntA">0</span>&nbsp;accesos a AR</p>
 </section>
 
 <style>
@@ -176,7 +178,7 @@ mv.addEventListener('camera-change',()=>{if(!triRaf)triRaf=requestAnimationFrame
 const arw=document.getElementById('arwrap');
 const showAR=()=>{if(mv.canActivateAR)arw.hidden=false};
 mv.addEventListener('load',showAR);setTimeout(showAR,1500);
-arw.querySelector('.arbtn').addEventListener('click',()=>{setTxt(true);mv.activateAR()});
+arw.querySelector('.arbtn').addEventListener('click',()=>{setTxt(true);try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'pr1-ar',title:'Acceso AR',event:true})}catch(e){}mv.activateAR()});
 const setTxt=on=>{const m=mv.model&&mv.model.materials.find(x=>x.name==='texto');if(!m)return;m.pbrMetallicRoughness.setBaseColorFactor([1,1,1,on?1:0])};
 mv.addEventListener('load',()=>setTxt(false));
 mv.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.arbtn'))setTxt(true)},true);
@@ -184,6 +186,10 @@ mv.addEventListener('ar-status',e=>{const st=e.detail.status;if(st==='session-st
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!mv.arStatus||mv.arStatus==='not-presenting')setTxt(false)},400)});
 window.__setTxt=setTxt;
 }
+</script>
+<script data-goatcounter="https://mns-resonadores.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(()=>{const G="https://mns-resonadores.goatcounter.com/counter/",g=p=>fetch(G+encodeURIComponent(p)+".json").then(r=>r.ok?r.json():{count:"0"}).then(d=>d.count||"0").catch(()=>null);Promise.all([g(location.pathname),g("pr1-ar")]).then(([v,a])=>{if(v===null)return;document.getElementById("cntV").textContent=v;document.getElementById("cntA").textContent=a||"0";document.getElementById("cnt").hidden=false})})();
 </script>
 </body>
 </html>
